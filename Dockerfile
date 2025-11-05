@@ -48,5 +48,8 @@ ENV DO_NOT_TRACK=1
 ENV GRADIO_ANALYTICS_ENABLED="False"
 ENV DISABLE_TELEMETRY=1
 ENV HF_HUB_DISABLE_TELEMETRY=1
+COPY --chown=ubuntu entrypoint.sh .
+RUN chmod +x entrypoint.sh
 EXPOSE 8000
+ENTRYPOINT ["./entrypoint.sh"]
 CMD ["uvicorn", "--factory", "speaches.main:create_app"]
